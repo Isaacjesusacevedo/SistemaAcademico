@@ -1,0 +1,37 @@
+﻿using System.Text.Json;
+
+namespace SistemaAcademico.AccesoDatos
+{
+    public class AccesoDatos<T> : IAccesoDatos<T>
+    {
+        private string ruta;
+
+        public AccesoDatos(string nombreArchivo)
+        {
+            ruta = $"Data/{nombreArchivo}.json";
+        }
+        private string LeerTextoDelArchivo()
+        {
+            if (File.Exists(ruta))
+            {
+                return File.ReadAllText(ruta);
+            }
+            return "/Data/Carreras.json";
+        }
+        public List<T> Leer()
+        {
+            string json = LeerTextoDelArchivo();
+            var options = new JsonSerializerOptions
+            {
+                AllowTrailingCommas = true
+            };
+            var lista = JsonSerializer.Deserialize<List<T>>(json, options);
+            return lista ?? new List<T>();
+        }
+        public void Guardar(List<T> lista)
+        {
+            string textoJson = JsonSerializer.Serialize(lista);
+            File.WriteAllText(ruta, textoJson);
+        }
+    }
+}

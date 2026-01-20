@@ -1,0 +1,17 @@
+[
+  {
+    "Id": 1,
+    "Nombre": "Analista de datos",
+    "DuracionAnios": 5,
+    "TituloOtorgado": "Ingeniero",
+    "Modalidad": "Presencial"
+  },
+  {
+    "Id": 2,
+    "Nombre": "Ingenieria",
+    "DuracionAnios": 4,
+    "TituloOtorgado": "Ingeniero",
+    "Modalidad": "Virtual"
+  },
+
+]
